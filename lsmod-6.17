@@ -1,0 +1,80 @@
+Module                  Size  Used by
+snd_seq_dummy          12288  0
+snd_hrtimer            12288  1
+snd_seq                90112  10 snd_seq_dummy
+snd_seq_device         16384  1 snd_seq
+rfcomm                 57344  6
+cmac                   12288  3
+algif_hash             12288  1
+aes_arm64              12288  3
+algif_skcipher         12288  1
+af_alg                 28672  6 algif_hash,algif_skcipher
+bnep                   24576  2
+binfmt_misc            16384  1
+brcmfmac_cyw           12288  0
+snd_soc_pcm186x_i2c    12288  1
+snd_soc_pcm512x_i2c    12288  1
+snd_soc_pcm186x        32768  1 snd_soc_pcm186x_i2c
+snd_soc_pcm512x        32768  1 snd_soc_pcm512x_i2c
+regmap_i2c             12288  2 snd_soc_pcm512x_i2c,snd_soc_pcm186x_i2c
+brcmfmac              376832  1 brcmfmac_cyw
+brcmutil               24576  1 brcmfmac
+hci_uart               53248  0
+btbcm                  24576  1 hci_uart
+bluetooth             667648  31 hci_uart,btbcm,bnep,rfcomm
+cfg80211             1069056  2 brcmfmac_cyw,brcmfmac
+vc4                   417792  5
+snd_soc_hdmi_codec     20480  0
+drm_exec               16384  1 vc4
+drm_display_helper     28672  1 vc4
+cec                    53248  1 vc4
+bcm2835_isp            28672  0
+bcm2835_codec          49152  0
+bcm2835_v4l2           45056  0
+drm_dma_helper         24576  1 vc4
+snd_soc_hifiberry_dacplusadcpro    20480  3
+snd_soc_bcm2835_i2s    16384  2
+bcm2835_mmal_vchiq     36864  3 bcm2835_codec,bcm2835_v4l2,bcm2835_isp
+drm_client_lib         12288  1 vc4
+rpi_hevc_dec           49152  0
+ecdh_generic           16384  2 bluetooth
+snd_soc_core          290816  6 snd_soc_pcm512x,snd_soc_pcm186x,snd_soc_bcm2835_i2s,vc4,snd_soc_hdmi_codec,snd_soc_hifiberry_dacplusadcpro
+v3d                   184320  6
+vc_sm_cma              28672  2 bcm2835_mmal_vchiq,bcm2835_isp
+v4l2_mem2mem           45056  2 bcm2835_codec,rpi_hevc_dec
+videobuf2_vmalloc      12288  1 bcm2835_v4l2
+videobuf2_dma_contig    20480  3 bcm2835_codec,rpi_hevc_dec,bcm2835_isp
+gpu_sched              61440  1 v3d
+videobuf2_memops       12288  2 videobuf2_vmalloc,videobuf2_dma_contig
+ecc                    40960  1 ecdh_generic
+snd_compress           24576  1 snd_soc_core
+snd_bcm2835            24576  0
+snd_pcm_dmaengine      16384  1 snd_soc_core
+videobuf2_v4l2         32768  5 bcm2835_codec,rpi_hevc_dec,bcm2835_v4l2,v4l2_mem2mem,bcm2835_isp
+rfkill                 32768  6 bluetooth,cfg80211
+drm_shmem_helper       32768  1 v3d
+videodev              323584  6 bcm2835_codec,rpi_hevc_dec,videobuf2_v4l2,bcm2835_v4l2,v4l2_mem2mem,bcm2835_isp
+snd_pcm               163840  11 snd_soc_pcm512x,snd_soc_pcm186x,snd_soc_bcm2835_i2s,snd_bcm2835,snd_soc_hdmi_codec,snd_compress,snd_soc_hifiberry_dacplusadcpro,snd_soc_core,snd_pcm_dmaengine
+drm_kms_helper        221184  4 drm_dma_helper,vc4,drm_shmem_helper,drm_client_lib
+raspberrypi_hwmon      12288  0
+videobuf2_common       73728  9 bcm2835_codec,videobuf2_vmalloc,rpi_hevc_dec,videobuf2_dma_contig,videobuf2_v4l2,bcm2835_v4l2,v4l2_mem2mem,videobuf2_memops,bcm2835_isp
+snd_timer              45056  3 snd_seq,snd_hrtimer,snd_pcm
+i2c_bcm2835            16384  0
+snd                   122880  16 snd_seq,snd_soc_pcm512x,snd_seq_device,snd_bcm2835,snd_soc_hdmi_codec,snd_timer,snd_compress,snd_soc_core,snd_pcm
+raspberrypi_gpiomem    12288  0
+i2c_brcmstb            12288  0
+mc                     69632  7 videodev,bcm2835_codec,rpi_hevc_dec,videobuf2_v4l2,videobuf2_common,v4l2_mem2mem,bcm2835_isp
+clk_hifiberry_dacpro    12288  1
+nvmem_rmem             12288  0
+uio_pdrv_genirq        12288  0
+uio                    24576  1 uio_pdrv_genirq
+sch_fq_codel           20480  7
+i2c_dev                16384  0
+zram                   40960  1
+lz4_compress           24576  1 zram
+drm                   708608  19 gpu_sched,drm_kms_helper,drm_exec,drm_dma_helper,v3d,vc4,drm_shmem_helper,drm_display_helper,drm_client_lib
+fuse                  196608  5
+drm_panel_orientation_quirks    32768  1 drm
+backlight              24576  2 drm_kms_helper,drm
+nfnetlink              20480  1
+ipv6                  602112  64

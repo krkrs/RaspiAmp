@@ -72,7 +72,7 @@ function configure_system {
 function configure_dac_adc {
     sudo sed -i 's/dtparam=audio=on/# dtparam=audio=on/g' /boot/firmware/config.txt
     sudo sed -i 's/dtoverlay=vc4-kms-v3d/dtoverlay=vc4-kms-v3d,noaudio/g' /boot/firmware/config.txt
-    sudo sed -i '1 i\force_eeprom_read=0' /boot/firmware/config.txt
+    #sudo sed -i '1 i\force_eeprom_read=0' /boot/firmware/config.txt
     sudo sed -i '1 i\dtoverlay=hifiberry-dacplusadcpro' /boot/firmware/config.txt
 }
 
@@ -101,24 +101,22 @@ function install_jack2 {
     sudo rm -r jack2
 }
 
-function compile_RT_kernel {
+function compile_kernel {
     cd "${build_root}"
-    git clone --depth=1 --branch "rpi-6.18.y" https://github.com/raspberrypi/linux
+    git clone --depth=1 --branch "rpi-6.19.y" https://github.com/raspberrypi/linux
     cd linux
+    wget https://raw.githubusercontent.com/CachyOS/kernel-patches/refs/heads/master/6.19/0003-cachy.patch
+    patch -p1 < 0003-cachy.patch
     KERNEL=kernel8
     make bcm2711_defconfig
-    ## configure kernel for RT
-    sed -i 's/CONFIG_LOCALVERSION="-v8"/CONFIG_LOCALVERSION="-v8-rt"/g' .config
-    sed -i 's/# CONFIG_PREEMPT is not set/CONFIG_LOCALVERSION="-v8-rt"/g' .config
-    sed -i 's/CONFIG_PREEMPT_BUILD=y/ /g' .config
-    sed -i 's/CONFIG_PREEMPT=y/# CONFIG_PREEMPT is not set/g' .config
-    sed -i 's/# CONFIG_PREEMPT_RT is not set/CONFIG_PREEMPT_RT=y/g' .config
-    sed -i 's/# CONFIG_PREEMPT_DYNAMIC is not set/ /g' .config
-    yes "" | make localmodconfig
-    CXXFLAGS="$CXXFLAGS -fuse-ld=mold"
-    make prepare
-    make CFLAGS='-O2 -march=native -fuse-ld=mold' -j"$nproc" Image.gz modules dtbs
-    sudo make -j"$nproc" modules_install
+    yes "" | make localmodconfig LSMOD=./lsmod-6.19
+    scripts/config --disable CC_OPTIMIZE_FOR_SIZE
+    scripts/config --disable CC_OPTIMIZE_FOR_PERFORMANCE
+    scripts/config --enable CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE_O3
+    #CXXFLAGS="$CXXFLAGS -fuse-ld=mold"
+    #make prepare
+    yes "" | make -j6 Image.gz modules dtbs
+    sudo make -j6 modules_install
     sudo cp /boot/firmware/$KERNEL.img /boot/firmware/$KERNEL-backup.img
     sudo cp arch/arm64/boot/Image.gz /boot/firmware/$KERNEL.img
     sudo cp arch/arm64/boot/dts/broadcom/*.dtb /boot/firmware/
@@ -134,8 +132,8 @@ configure_dac_adc
 install_guitarix
 install_jack2
 install_qjackctl
-compile_RT_kernel
-sudo tuned-adm profile realtime
+compile_kernel
+#sudo tuned-adm profile realtime # disabled - leaves one core active
 
 sudo reboot
 
